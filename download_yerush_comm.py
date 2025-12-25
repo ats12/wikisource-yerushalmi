@@ -2,98 +2,15 @@ import csv
 import requests
 import urllib.parse
 import urllib.request
+from data import *
 
 BASE = "https://www.sefaria.org/api/texts/"
 VER = "he|Piotrków, 1898-1900"
 PARAMS = {"lang": "he", "version": VER, "context": 0, "commentary": 0, "pad": 0}
 DOW_BASE = r"https://www.sefaria.org.il/download/version/{commenter}%20on%20Jerusalem%20Talmud%20{tractate}%20-%20he%20-%20Piotrk%C3%B3w,%201898-1900.txt"
 
-tractates = [
-    "Berakhot",
-    "Peah",
-    "Demai",
-    "Kilayim",
-    "Sheviit",
-    "Terumot",
-    "Maasrot",
-    "Maaser Sheni",
-    "Challah",
-    "Orlah",
-    "Bikkurim",
-    "Shabbat",
-    "Eruvin",
-    "Pesachim",
-    "Yoma",
-    "Shekalim",
-    "Sukkah",
-    "Rosh Hashanah",
-    "Beitzah",
-    "Taanit",
-    "Megillah",
-    "Chagigah",
-    "Moed Katan",
-    "Yevamot",
-    "Sotah",
-    "Ketubot",
-    "Nedarim",
-    "Nazir",
-    "Gittin",
-    "Kiddushin",
-    "Bava Kamma",
-    "Bava Metzia",
-    "Bava Batra",
-    "Sanhedrin",
-    "Shevuot",
-    "Avodah Zarah",
-    "Makkot",
-    "Horayot",
-    "Niddah"
-]
-
-tractates_he = {
-        "Berakhot": "ברכות",
-        "Peah": "פאה",
-        "Demai": "דמאי",
-        "Kilayim": "כלאים",
-        "Sheviit": "שביעית",
-        "Terumot": "תרומות",
-        "Maasrot": "מעשרות",
-        "Maaser Sheni": "מעשר שני",
-        "Challah": "חלה",
-        "Orlah": "ערלה",
-        "Bikkurim": "ביכורים",
-        "Shabbat": "שבת",
-        "Eruvin": "עירובין",
-        "Pesachim": "פסחים",
-        "Yoma": "יומא",
-        "Shekalim": "שקלים",
-        "Sukkah": "סוכה",
-        "Rosh Hashanah": "ראש השנה",
-        "Beitzah": "ביצה",
-        "Taanit": "תענית",
-        "Megillah": "מגילה",
-        "Chagigah": "חגיגה",
-        "Moed Katan": "מועד קטן",
-        "Yevamot": "יבמות",
-        "Sotah": "סוטה",
-        "Ketubot": "כתובות",
-        "Nedarim": "נדרים",
-        "Nazir": "נזיר",
-        "Gittin": "גיטין",
-        "Kiddushin": "קידושין",
-        "Bava Kamma": "בבא קמא",
-        "Bava Metzia": "בבא מציעא",
-        "Bava Batra": "בבא בתרא",
-        "Sanhedrin": "סנהדרין",
-        "Shevuot": "שבועות",
-        "Avodah Zarah": "עבודה זרה",
-        "Makkot": "מכות",
-        "Horayot": "הוריות",
-        "Niddah": "נידה"
-}
-
 # List of Tanakh books
-penei_moshe_books = [f"Penei Moshe on Jerusalem Talmud {tractate}" for tractate in tractates]
+penei_moshe_books = [f"Penei Moshe on Jerusalem Talmud {tractate}" for tractate in tractates_en]
 
 def dbg(d):
     he = d.get("he", [])
@@ -136,11 +53,11 @@ def write_level3(writer, base_ref, he_list):
 #
 #             ref = data.get("next")
 
-for tractate in tractates:
+for tractate in tractates_en:
     # url = BASE + urllib.parse.quote(f"Penei Moshe on Jerusalem Talmud {tractate}")
     url = DOW_BASE.format(commenter = "Penei%20Moshe", tractate = urllib.parse.quote(tractate))
     print(url)
-    urllib.request.urlretrieve(url, f"פני משה {tractates_he[tractate]}.txt")
+    urllib.request.urlretrieve(url, f"פני משה {tractates_conv[tractate]}.txt")
     # r = requests.get(url)
     # r.raise_for_status()
     # print(r)
@@ -149,5 +66,5 @@ for tractate in tractates:
     # data = r.json().get("he", [])
     # print(type(data))
     # print(data)
-    # with open(f"פני משה {tractates_he[tractate]}.txt", "w") as comment_f:
+    # with open(f"פני משה {tractates_conv[tractate]}.txt", "w") as comment_f:
     #     comment_f.write(data)

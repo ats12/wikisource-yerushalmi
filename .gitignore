@@ -2,3 +2,4 @@ apicache
 throttle.ctrl
 user-config.py
 pywikibot*.lwp
+__pycache__
